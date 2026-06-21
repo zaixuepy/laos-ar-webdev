@@ -1,0 +1,211 @@
+探索老挝 AR - 纯原生 HTML5 WebAR 网站
+=====================================
+
+项目结构（工业级标准）：
+
+/ (根目录)
+│
+├── 📄 index.html                    ✓ 主页面（入口文件）
+├── 📄 config.js                     ✓ 配置驱动架构（所有可编辑内容）
+├── 📄 script.js                     ✓ 核心逻辑（从 config.js 读取配置）
+├── 📄 style.css                     ✓ 自定义样式（皇家金殿美学）
+│
+├── 📄 README.md                     ✓ 项目文档
+├── 📄 DEPLOYMENT.md                 ✓ 部署指南
+├── 📄 FILE_STRUCTURE.txt            ✓ 本文件
+│
+├── 📄 .gitignore                    ✓ Git 忽略文件
+├── 📄 .nojekyll                     ✓ GitHub Pages 配置
+│
+└── 📁 assets/                       ✓ 资源文件夹
+    │
+    ├── 📁 images/                   ✓ 图片资源
+    │   ├── 📄 README.md             ✓ 图片说明
+    │   ├── 🖼️  hero-bg.jpg          (需要替换)
+    │   ├── 🖼️  logo.png             (需要替换)
+    │   ├── 🖼️  favicon.png          (需要替换)
+    │   ├── 🖼️  luang-prabang.jpg    (需要替换)
+    │   ├── 🖼️  vang-vieng.jpg       (需要替换)
+    │   └── 🖼️  si-phan-don.jpg      (需要替换)
+    │
+    ├── 📁 models/                   ✓ 3D 模型
+    │   ├── 📄 README.md             ✓ 模型说明
+    │   ├── 🎯 temple.glb            (需要替换)
+    │   ├── 🎯 mountain.glb          (需要替换)
+    │   └── 🎯 island.glb            (需要替换)
+    │
+    ├── 📁 css/                      ✓ 样式文件
+    │   └── 📄 fonts.css             ✓ 字体定义（Google Fonts CDN）
+    │
+    ├── 📁 js/                       ✓ 额外 JavaScript
+    │   └── 📄 ar-helper.js          ✓ WebAR 辅助脚本
+    │
+    ├── 📁 fonts/                    ✓ 本地化字体（可选）
+    │   └── (字体文件待添加)
+    │
+    ├── 📄 targets.mind.README.md    ✓ MindAR 识别文件说明
+    ├── 🎯 targets.mind              (需要生成)
+    │
+    └── 📄 MINDAR_SETUP.md           ✓ MindAR 设置指南
+
+
+文件统计
+========
+
+核心文件：
+  ✓ index.html (1 个)
+  ✓ config.js (1 个)
+  ✓ script.js (1 个)
+  ✓ style.css (1 个)
+
+文档文件：
+  ✓ README.md
+  ✓ DEPLOYMENT.md
+  ✓ FILE_STRUCTURE.txt
+  ✓ .gitignore
+  ✓ .nojekyll
+
+资源文件夹：
+  ✓ assets/images/ (6 个图片占位符)
+  ✓ assets/models/ (3 个模型占位符)
+  ✓ assets/css/ (1 个字体定义)
+  ✓ assets/js/ (1 个 AR 辅助脚本)
+  ✓ assets/fonts/ (本地化字体，可选)
+
+配置文件：
+  ✓ assets/MINDAR_SETUP.md
+  ✓ assets/targets.mind.README.md
+
+
+关键特性
+========
+
+✅ 配置驱动架构
+   - 所有内容在 config.js 中定义
+   - 无需修改 HTML/JS 即可更新内容
+   - 易于维护和扩展
+
+✅ 纯原生开发
+   - 无 React/Vue 框架
+   - 无编译打包过程
+   - 直接编辑 HTML/JS/CSS
+
+✅ WebAR 集成
+   - MindAR 图片识别
+   - A-Frame 3D 渲染
+   - 完整的 AR 交互流程
+
+✅ 响应式设计
+   - 移动优先设计
+   - 完美适配所有设备
+   - 皇家金殿美学风格
+
+✅ 工业级标准
+   - 扁平化目录结构
+   - 根目录 index.html
+   - 完整的部署文档
+
+
+快速开始
+========
+
+1. 本地测试：
+   python3 -m http.server 8000
+   访问 http://localhost:8000
+
+2. 修改配置：
+   编辑 config.js 中的内容
+
+3. 替换素材：
+   - 图片放在 assets/images/
+   - 模型放在 assets/models/
+   - 识别文件放在 assets/targets.mind
+
+4. 部署：
+   - 腾讯云 COS：上传所有文件
+   - GitHub Pages：推送到 GitHub
+   - 腾讯云 Webify：连接 GitHub 仓库
+
+
+部署平台支持
+============
+
+✓ 腾讯云 COS
+✓ 腾讯云 Webify
+✓ GitHub Pages
+✓ Vercel
+✓ Netlify
+✓ 阿里云 OSS
+✓ 任何静态托管服务
+
+
+下一步
+======
+
+1. [ ] 替换 assets/images/ 中的图片
+2. [ ] 替换 assets/models/ 中的 3D 模型
+3. [ ] 生成 MindAR 识别文件 (targets.mind)
+4. [ ] 修改 config.js 中的内容
+5. [ ] 本地测试网站功能
+6. [ ] 部署到生产环境
+7. [ ] 配置自定义域名（可选）
+8. [ ] 启用 HTTPS（推荐）
+
+
+文件大小参考
+============
+
+核心文件：
+  - index.html: ~15 KB
+  - config.js: ~5 KB
+  - script.js: ~20 KB
+  - style.css: ~8 KB
+  - 小计: ~48 KB
+
+资源文件（需要替换）：
+  - 图片: 500 KB - 2 MB（取决于优化）
+  - 模型: 1 MB - 5 MB（取决于复杂度）
+  - 字体: 100 KB - 500 KB（可选）
+  - 识别文件: 100 KB - 500 KB
+
+总计: 1-8 MB（取决于资源大小）
+
+
+性能指标
+========
+
+预期指标（优化后）：
+  - 首屏加载: < 2 秒
+  - 完全加载: < 5 秒
+  - Lighthouse 分数: > 90
+  - 移动端体验: 优秀
+
+
+支持和文档
+==========
+
+- README.md: 项目说明和常见问题
+- DEPLOYMENT.md: 详细部署指南
+- MINDAR_SETUP.md: MindAR 设置指南
+- assets/images/README.md: 图片资源说明
+- assets/models/README.md: 3D 模型说明
+
+
+版本信息
+========
+
+版本: 1.0.0
+创建日期: 2026-02-07
+框架: HTML5 + Vanilla JS + TailwindCSS + MindAR + A-Frame
+兼容性: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+
+
+联系方式
+========
+
+如有问题，请：
+1. 查看 README.md
+2. 查看 DEPLOYMENT.md
+3. 启用调试模式 (config.js 中设置 debugMode: true)
+4. 查看浏览器控制台错误信息
+

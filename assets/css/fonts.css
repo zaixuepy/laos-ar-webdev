@@ -1,0 +1,29 @@
+/**
+ * 本地化字体定义
+ * 所有字体文件将在后续步骤下载到 assets/fonts/ 目录
+ * 目前使用 Google Fonts CDN 作为备选
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* 备选：本地字体定义（在下载字体后取消注释）
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-display-*.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('../fonts/noto-sans-sc-*.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('../fonts/noto-serif-sc-*.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/dm-sans-*.ttf') format('truetype');
+}
+*/

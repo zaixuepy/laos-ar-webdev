@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <meta name="description" content="探索老挝 AR - 沉浸式老挝文旅体验，通过 AR 增强现实技术让古迹复活" />
+  
+  <title>探索老挝 AR - Explore Laos AR</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/images/favicon.png" />
+  
+  <!-- Google Fonts (本地化后改为相对路径) -->
+  <link rel="stylesheet" href="./assets/css/fonts.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- A-Frame (WebAR 框架) -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  
+  <!-- MindAR (AR 识别库) -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
+  
+  <!-- 自定义样式 -->
+  <link rel="stylesheet" href="./style.css">
+  
+  <!-- 配置文件 -->
+  <script src="./config.js"></script>
+</head>
+<body class="bg-[#FFF8E7] text-[#2D2D2D]">
+  
+  <!-- 导航栏 -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <img src="./assets/images/logo.png" alt="Logo" class="h-10 w-10" />
+        <span class="text-2xl font-bold text-[#C8A45C]">探索老挝 AR</span>
+      </div>
+      
+      <!-- 导航菜单 -->
+      <div id="nav-menu" class="hidden md:flex gap-6">
+        <!-- 菜单项由 script.js 动态生成 -->
+      </div>
+      
+      <!-- AR 按钮 -->
+      <button id="ar-button" class="hidden md:block px-6 py-2 bg-[#C8A45C] text-white rounded-lg hover:bg-[#B89548] transition-colors">
+        🔍 开启 AR
+      </button>
+      
+      <!-- 移动菜单按钮 -->
+      <button id="mobile-menu-btn" class="md:hidden p-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 区域 -->
+  <section id="home" class="pt-20 min-h-screen bg-gradient-to-b from-[#FFF8E7] to-[#F5E6D3] flex items-center">
+    <div class="max-w-7xl mx-auto px-4 w-full">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <!-- 文字内容 -->
+        <div class="text-left">
+          <h1 id="hero-title" class="text-5xl md:text-6xl font-bold text-[#8B2D2D] mb-4">
+            <!-- 由 script.js 填充 -->
+          </h1>
+          <p id="hero-subtitle" class="text-2xl text-[#C8A45C] mb-6">
+            <!-- 由 script.js 填充 -->
+          </p>
+          <p id="hero-description" class="text-lg text-[#2D2D2D] mb-8 leading-relaxed">
+            <!-- 由 script.js 填充 -->
+          </p>
+          <button id="cta-button" class="px-8 py-4 bg-[#C8A45C] text-white text-lg rounded-lg hover:bg-[#B89548] transition-colors shadow-lg">
+            <!-- 由 script.js 填充 -->
+          </button>
+        </div>
+        
+        <!-- 图片 -->
+        <div class="hidden md:block">
+          <img id="hero-image" src="./assets/images/hero-bg.jpg" alt="Hero" class="rounded-lg shadow-2xl" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务功能区 -->
+  <section id="services" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center text-[#8B2D2D] mb-12">一站式服务</h2>
+      <div id="services-grid" class="grid md:grid-cols-4 gap-6">
+        <!-- 由 script.js 动态生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 热门目的地 -->
+  <section id="destinations" class="py-20 bg-[#FFF8E7]">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center text-[#8B2D2D] mb-12">热门目的地</h2>
+      <div id="destinations-grid" class="grid md:grid-cols-3 gap-8">
+        <!-- 由 script.js 动态生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- AR 体验区 -->
+  <section id="ar-experience" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center text-[#8B2D2D] mb-12">AR 增强现实体验</h2>
+      <div class="bg-[#F5E6D3] rounded-lg p-8 text-center">
+        <p class="text-lg text-[#2D2D2D] mb-6">
+          使用您的手机或 AR 眼镜，扫描识别图片，即可在现实世界中看到老挝古迹的 3D 模型。
+        </p>
+        <button id="ar-launch-button" class="px-8 py-4 bg-[#C8A45C] text-white text-lg rounded-lg hover:bg-[#B89548] transition-colors shadow-lg">
+          🔍 启动 AR 体验
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我们 -->
+  <section id="about" class="py-20 bg-[#FFF8E7]">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center text-[#8B2D2D] mb-12">关于我们</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <p id="about-description" class="text-lg text-[#2D2D2D] leading-relaxed mb-6">
+            <!-- 由 script.js 填充 -->
+          </p>
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-xl font-bold text-[#C8A45C]">使命</h3>
+              <p id="about-mission" class="text-[#2D2D2D]">
+                <!-- 由 script.js 填充 -->
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-[#C8A45C]">愿景</h3>
+              <p id="about-vision" class="text-[#2D2D2D]">
+                <!-- 由 script.js 填充 -->
+              </p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-[#8B2D2D] mb-6">我们的价值观</h3>
+          <div id="about-values" class="space-y-4">
+            <!-- 由 script.js 动态生成 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我们 -->
+  <section id="contact" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center text-[#8B2D2D] mb-12">联系我们</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- 联系信息 -->
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-xl font-bold text-[#C8A45C] mb-2">📧 邮箱</h3>
+            <p id="contact-email" class="text-[#2D2D2D]">
+              <!-- 由 script.js 填充 -->
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-[#C8A45C] mb-2">📱 电话</h3>
+            <p id="contact-phone" class="text-[#2D2D2D]">
+              <!-- 由 script.js 填充 -->
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-[#C8A45C] mb-2">📍 地址</h3>
+            <p id="contact-address" class="text-[#2D2D2D]">
+              <!-- 由 script.js 填充 -->
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-[#C8A45C] mb-4">社交媒体</h3>
+            <div id="social-links" class="flex gap-4">
+              <!-- 由 script.js 动态生成 -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- 联系表单 -->
+        <div class="bg-[#F5E6D3] rounded-lg p-8">
+          <form id="contact-form" class="space-y-4">
+            <input type="text" placeholder="您的名字" required class="w-full px-4 py-2 border border-[#C8A45C] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8A45C]" />
+            <input type="email" placeholder="您的邮箱" required class="w-full px-4 py-2 border border-[#C8A45C] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8A45C]" />
+            <textarea placeholder="您的消息" rows="4" required class="w-full px-4 py-2 border border-[#C8A45C] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8A45C]"></textarea>
+            <button type="submit" class="w-full px-6 py-3 bg-[#C8A45C] text-white rounded-lg hover:bg-[#B89548] transition-colors">
+              发送消息
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-[#2D2D2D] text-white py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <h3 class="text-xl font-bold text-[#C8A45C] mb-4">探索老挝 AR</h3>
+          <p class="text-gray-400">用 AR 技术让老挝文化复活</p>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-[#C8A45C] mb-4">快速链接</h3>
+          <ul id="footer-links" class="space-y-2 text-gray-400">
+            <!-- 由 script.js 动态生成 -->
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-[#C8A45C] mb-4">联系方式</h3>
+          <p id="footer-email" class="text-gray-400 mb-2">
+            <!-- 由 script.js 填充 -->
+          </p>
+          <p id="footer-phone" class="text-gray-400">
+            <!-- 由 script.js 填充 -->
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+        <p id="footer-copyright">
+          <!-- 由 script.js 填充 -->
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AR 模态框 -->
+  <div id="ar-modal" class="hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+      <h2 class="text-2xl font-bold text-[#8B2D2D] mb-4">启动 AR 体验</h2>
+      <p class="text-[#2D2D2D] mb-6">
+        选择一个目的地来启动 AR 体验。您需要一个支持 WebAR 的设备。
+      </p>
+      <div id="ar-destinations-list" class="space-y-2 mb-6">
+        <!-- 由 script.js 动态生成 -->
+      </div>
+      <button id="close-ar-modal" class="w-full px-4 py-2 bg-gray-300 text-[#2D2D2D] rounded-lg hover:bg-gray-400 transition-colors">
+        关闭
+      </button>
+    </div>
+  </div>
+
+  <!-- AR 场景 (MindAR + A-Frame) -->
+  <div id="ar-scene" class="hidden fixed inset-0 z-40">
+    <a-scene mindar-image="imageTargetSrc: ./assets/targets.mind;" embedded color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+      
+      <!-- AR 模型将由 script.js 动态添加 -->
+      <a-entity mindar-image-target="targetIndex: 0">
+        <a-gltf-model id="ar-model" src="./assets/models/temple.glb" scale="1 1 1" position="0 0 0" rotation="0 0 0" animation="property: rotation; to: 0 360 0; dur: 5000; loop: true"></a-gltf-model>
+      </a-entity>
+    </a-scene>
+    
+    <!-- AR 关闭按钮 -->
+    <button id="close-ar-scene" class="absolute top-4 right-4 px-6 py-2 bg-[#C8A45C] text-white rounded-lg hover:bg-[#B89548] transition-colors z-50">
+      ✕ 关闭 AR
+    </button>
+  </div>
+
+  <!-- 核心脚本 -->
+  <script src="./script.js"></script>
+</body>
+</html>

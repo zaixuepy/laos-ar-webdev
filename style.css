@@ -1,0 +1,440 @@
+/**
+ * 老挝 AR 文旅网站 - 自定义样式
+ * 皇家金殿美学设计
+ */
+
+/* ============ 全局样式 ============ */
+:root {
+  --primary: #C8A45C;      /* 皇家金 */
+  --secondary: #8B2D2D;    /* 寺庙红 */
+  --accent: #FFF8E7;       /* 古卷象牙白 */
+  --dark: #2D2D2D;         /* 深色 */
+  --light: #F5F5F5;        /* 浅色 */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Noto Sans SC', sans-serif;
+  --font-mono: 'DM Sans', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--dark);
+  background-color: var(--accent);
+  line-height: 1.6;
+}
+
+/* ============ 排版 ============ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+h1 {
+  font-size: 3.5rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2.5rem;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--dark);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--secondary);
+}
+
+/* ============ 按钮 ============ */
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+}
+
+.btn-primary:hover {
+  background-color: #B89548;
+  box-shadow: 0 4px 12px rgba(200, 164, 92, 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--secondary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+}
+
+.btn-secondary:hover {
+  background-color: #6B2020;
+}
+
+/* ============ 卡片 ============ */
+.card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+/* ============ 导航栏 ============ */
+#navbar {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+#navbar a {
+  color: var(--dark);
+  font-weight: 500;
+  position: relative;
+}
+
+#navbar a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary);
+  transition: width 0.3s ease;
+}
+
+#navbar a:hover::after {
+  width: 100%;
+}
+
+/* ============ Hero 区域 ============ */
+#home {
+  background: linear-gradient(135deg, var(--accent) 0%, #F5E6D3 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+#home::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(200, 164, 92, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#hero-image {
+  animation: slideInRight 0.8s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ============ 服务网格 ============ */
+#services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+#services-grid > div {
+  background: linear-gradient(135deg, #FFF8E7 0%, #F5E6D3 100%);
+  padding: 2rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+#services-grid > div:hover {
+  border-color: var(--primary);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(200, 164, 92, 0.2);
+}
+
+/* ============ 目的地卡片 ============ */
+#destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+#destinations-grid > div {
+  background: white;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+#destinations-grid > div:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+}
+
+#destinations-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+#destinations-grid > div:hover img {
+  transform: scale(1.05);
+}
+
+/* ============ AR 体验区 ============ */
+#ar-experience {
+  background: linear-gradient(135deg, white 0%, var(--accent) 100%);
+}
+
+#ar-launch-button {
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(200, 164, 92, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(200, 164, 92, 0);
+  }
+}
+
+/* ============ 模态框 ============ */
+#ar-modal {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+#ar-modal > div {
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============ AR 场景 ============ */
+#ar-scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+}
+
+#ar-scene a-scene {
+  width: 100%;
+  height: 100%;
+}
+
+#close-ar-scene {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary);
+  color: white;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#close-ar-scene:hover {
+  background-color: #B89548;
+}
+
+/* ============ 联系表单 ============ */
+#contact-form input,
+#contact-form textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--primary);
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(200, 164, 92, 0.1);
+}
+
+#contact-form button {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+#contact-form button:hover {
+  background-color: #B89548;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(200, 164, 92, 0.3);
+}
+
+/* ============ 页脚 ============ */
+footer {
+  background: var(--dark);
+  color: white;
+  border-top: 4px solid var(--primary);
+}
+
+footer a {
+  color: #999;
+}
+
+footer a:hover {
+  color: var(--primary);
+}
+
+/* ============ 响应式设计 ============ */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  #navbar {
+    padding: 1rem 0.5rem;
+  }
+
+  #nav-menu {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  #services-grid,
+  #destinations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #home {
+    padding-top: 5rem;
+  }
+
+  #hero-title {
+    font-size: 2rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+}
+
+/* ============ 深色模式支持 ============ */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+  }
+
+  .card {
+    background: #2a2a2a;
+    color: #e0e0e0;
+  }
+
+  #navbar {
+    background: #1a1a1a;
+    border-bottom: 1px solid #333;
+  }
+}
+
+/* ============ 打印样式 ============ */
+@media print {
+  #navbar,
+  #ar-button,
+  #ar-launch-button,
+  #close-ar-scene {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .card {
+    page-break-inside: avoid;
+  }
+}
